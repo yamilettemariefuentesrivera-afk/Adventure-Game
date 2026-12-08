@@ -36,11 +36,12 @@ public class Program
 			new LookCommand(),
 			new TakeCommand(),
 			new DropCommand(),
-			new InventoryCommand()
+			new InventoryCommand(),
+			new UseCommand()
 		};
 
-		Console.WriteLine("Adventure Game — Darkness and Grue Lab");
-		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, {QUIT}.");
+		Console.WriteLine("Adventure Game — Inheritance and Lamp Lab");
+		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, {QUIT}.");
 
 		ShowRoom(player.CurrentRoom);
 
@@ -51,7 +52,7 @@ public class Program
 
 			if (normalized.Length == 0)
 			{
-				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -76,7 +77,7 @@ public class Program
 			if (selected is null)
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-					$"{DROP} <item name>, {INVENTORY}, or {QUIT}.");
+					$"{DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
