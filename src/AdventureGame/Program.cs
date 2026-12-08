@@ -43,7 +43,7 @@ public class Program
 		Console.WriteLine("Adventure Game — Inheritance and Lamp Lab");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, {QUIT}.");
 
-		ShowRoom(player.CurrentRoom);
+		ShowRoom(player);
 
 		while (true)
 		{
@@ -87,13 +87,17 @@ public class Program
 				continue;
 			}
 
-			bool safeRetreat = verb == GO && target == player.ReturnDirection;
-
-			if (!player.CurrentRoom.IsLit && !safeRetreat)
+			if (!HasLight(player))
 			{
-				Console.WriteLine(selected.DescribeInterruptedAttempt());
-				Console.WriteLine("A Grue devours you. You have been defeated.");
-				break;
+				bool safeRetreat = verb == GO && target == player.ReturnDirection;
+				bool safeLampReactivation = verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+
+				if (!safeRetreat && !safeLampReactivation)
+				{
+					Console.WriteLine(selected.DescribeInterruptedAttempt());
+					Console.WriteLine("A Grue devours you. You have been defeated.");
+					break;
+				}
 			}
 
 			selected.Execute(player, target);
@@ -126,14 +130,15 @@ public class Program
 			room.Items.OfType<Lamp>().Any(lamp => lamp.IsOn);
 	}
 
-	public static void ShowRoom(Rooms room)
+	public static void ShowRoom(Player player)
 	{
-		if (!room.IsLit)
+		if (!HasLight(player))
 		{
 			Console.WriteLine("It is dark. You cannot see the room or its contents.");
 			return;
 		}
 
+		Rooms room = player.CurrentRoom;
 		Console.WriteLine($"{room.Name}: {room.Description}");
 		Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
 		Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
