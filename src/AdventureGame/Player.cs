@@ -5,6 +5,7 @@ namespace AdventureGame;
 public class Player
 {
 	public Rooms CurrentRoom { get; private set; }
+	public string? ReturnDirection { get; private set; }
 
 	private readonly List<Item> _inventory = new List<Item>();
 
@@ -31,6 +32,7 @@ public class Player
 			return false;
 		}
 
+		ReturnDirection = Rooms.GetReciprocalDirection(direction);
 		CurrentRoom = destination;
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;

@@ -9,6 +9,7 @@ public class Rooms
 
 	public string Name { get; }
 	public string Description { get; set; }
+	public bool IsLit { get; }
 
 	private readonly List<Item> _items = new List<Item>();
 
@@ -19,10 +20,15 @@ public class Rooms
 	public Rooms? East { get; private set; }
 	public Rooms? West { get; private set; }
 
-	public Rooms(string name, string description)
+	public Rooms(string name, string description) : this(name, description, true)
+	{
+	}
+
+	public Rooms(string name, string description, bool isLit)
 	{
 		Name = name;
 		Description = description;
+		IsLit = isLit;
 	}
 
 	public Rooms? GetNeighbor(string direction)
