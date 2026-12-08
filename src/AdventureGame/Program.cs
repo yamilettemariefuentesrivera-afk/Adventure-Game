@@ -25,6 +25,9 @@ public class Program
 		gallery.PlaceItem(copperRing);
 		archive.PlaceItem(brassToken);
 
+		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
+		gallery.PlaceItem(lamp);
+
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]
@@ -112,6 +115,14 @@ public class Program
 	public static string NormalizeInput(string? input)
 	{
 		return input?.Trim().ToUpperInvariant() ?? QUIT;
+	}
+
+	public static bool HasLight(Player player)
+	{
+		Rooms room = player.CurrentRoom;
+		return room.IsLit ||
+			player.Inventory.OfType<Lamp>().Any(lamp => lamp.IsOn) ||
+			room.Items.OfType<Lamp>().Any(lamp => lamp.IsOn);
 	}
 
 	public static void ShowRoom(Rooms room)
