@@ -5,7 +5,7 @@
 | AGB-FR-003 | VERIFIED | GoCommand.cs; Player.TryMove (Door check), src/AdventureGame/Player.cs; Door.cs; PlayerTests, DarknessStateTests, CommandDispatchTests, DoorTests; manual blocked passage and round trip | A closed Door blocks movement until opened; failed moves keep CurrentRoom and ReturnDirection |
 | AGB-FR-004 | VERIFIED | GoCommand.cs; Player.TryMove, src/AdventureGame/Player.cs; PlayerTests, DarknessStateTests, DoorTests; manual GO NORTH, GO UP and blocked Iron Door | Missing exit, unsupported direction and closed Door all give a reason and keep the player in place |
 | AGB-FR-005 | VERIFIED | Rooms.IsLit, Program.HasLight, Program.ShowRoom(Player), src/AdventureGame/Program.cs; DarknessStateTests, LampTests; manual dark entry, carried and dropped Lamp | Dark rooms hidden unless an active Lamp is carried or in the room; old ShowRoom(Room) regression superseded by Player-based display tests |
-| AGB-FR-006 | IMPLEMENTED—UNVERIFIED | Player.ReturnDirection; central Grue check and safeLampReactivation in Program.cs; OpenCommand.DescribeInterruptedAttempt; GrueCommandTests; manual OPEN in darkness, safe syntax and retreat | OPEN in darkness verified; interrupted TAKE breakpoint check from Lesson 04 still pending |
+| AGB-FR-006 | VERIFIED | Player.ReturnDirection; central Grue check and safeLampReactivation in Program.cs; OpenCommand.DescribeInterruptedAttempt; GrueCommandTests; manual OPEN in darkness, safe syntax and retreat | OPEN in darkness verified; interrupted TAKE breakpoint check from Lesson 04 completed |
 | AGB-FR-007 | VERIFIED | Lamp.Toggle, Player.FindItem, UseCommand, src/AdventureGame/Lamp.cs; LampTests, GrueCommandTests; manual on/off, dropped Lamp and recovery | Lamp must be carried to toggle; an active Lamp lights its room carried or dropped |
 | AGB-FR-008 | VERIFIED | Rooms.Items, Rooms.PlaceItem, src/AdventureGame/Room.cs; Program.ShowRoom; ItemTests, LampTests; manual LOOK | Several items in one room, including the Lamp |
 | AGB-FR-009 | VERIFIED | TakeCommand.cs; Player.TryTake, src/AdventureGame/Player.cs; TakeTests, LampTests; manual TAKE | Takes item from current room, including the same Lamp instance |
@@ -35,4 +35,4 @@
 | AGB-NFR-003 | PARTIAL | Input guards: FindCommand in Program.cs; HasValidArguments in command classes; InputTests, GrueCommandTests; manual grammar tests | Current commands only |
 | AGB-NFR-004 | NOT STARTED | | |
 | AGB-NFR-005 | PARTIAL | Source code and AdventureGame.slnx | Add build and run steps to README.md |
-| AGB-NFR-006 | PARTIAL | ICommand.DescribeInterruptedAttempt and its implementations including UseCommand and OpenCommand; GrueCommandTests; manual unsafe USE and OPEN | Command-sensitive text; DROP scenario still pending confirmation |
+| AGB-NFR-006 | VERIFIED | ICommand.DescribeInterruptedAttempt and its implementations including UseCommand and OpenCommand; GrueCommandTests; manual unsafe USE and OPEN | Command-sensitive text; DROP Grue scenario confirmed |
