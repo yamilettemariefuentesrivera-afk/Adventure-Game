@@ -20,6 +20,8 @@ public class Program
 		Rooms storage = new Rooms("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
 
+		Rooms workshop = new Rooms("Workshop", "A quiet workshop lined with tools and benches.");
+
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
 		Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
