@@ -43,7 +43,7 @@ Escribe un comando por línea, ya sea en mayuscula o minuscula.
 | `INVENTORY` | Muestra lo que llevas encima |
 | `USE <objeto>` | Usa un objeto que llevas |
 | `USE <objeto> ON <objetivo>` | Usa un objeto sobre un objetivo de la sala, por ejemplo `USE WEAPON ON GOBLIN` |
-| `OPEN <objeto>` | Abre una puerta. Si está cerrada con llave, necesitas la llave para continuar |
+| `OPEN <objeto>` | Abre una puerta o el cofre del tesoro. Si está cerrado con llave, necesitas la llave correcta para continuar |
 | `INTERACT <objeto>` | Interactúa con un mecanismo especifico de la sala |
 | `QUIT` | Salir del juego |
 
@@ -58,10 +58,12 @@ Reglas:
 - Un Goblin vigila la salida este de Workshop. El primer intento de pasar te deja herido (`Wounded`) y no te mueves; un segundo intento estando herido te derrota. Las demás salidas siguen siendo seguras.
 - La poción (`Potion`) está en Workshop: si estás herido, `USE POTION` te cura y se consume; si estás sano, no se gasta.
 - El arma (`Weapon`) está en Storage: `USE WEAPON ON GOBLIN` derrota al Goblin de la sala y abre la salida. El arma no se gasta.
+- En Inner Hall hay una llave (`Chest Key`) y un cofre cerrado (`Treasure Chest`). El cofre no se puede tomar. `OPEN TREASURE CHEST` solo funciona si llevas la `Chest Key` (la `Iron Key` no sirve); al abrirlo, el tesoro (`Treasure`) aparece en la sala. La llave no se gasta.
+- Ganas (`Victory`) cuando tomas el tesoro con `TAKE TREASURE`. Abrir el cofre no basta, y el juego termina al ganar.
 
 =====================================================================================================
 
-Ejemplo de partida hasta la palanca:
+Ejemplo de partida ganadora:
 
 ```
 GO EAST
@@ -72,9 +74,21 @@ TAKE IRON KEY
 GO SOUTH
 OPEN IRON DOOR
 GO EAST
+TAKE WEAPON
 INTERACT LEVER
 GO NORTH
+GO EAST
+TAKE POTION
+USE POTION
+USE WEAPON ON GOBLIN
+GO EAST
+OPEN TREASURE CHEST
+TAKE CHEST KEY
+OPEN TREASURE CHEST
+TAKE TREASURE
 ```
+
+El primer `GO EAST` en Workshop te hiere (el Goblin te bloquea), por eso se usa la poción antes de derrotar al Goblin. El primer `OPEN TREASURE CHEST` falla porque aún no llevas la llave.
 =====================================================================================================
 
 ## Estructura del repositorio
@@ -88,10 +102,10 @@ GO NORTH
 
 ## Historial por lecciones
 
-Cada lección tiene su propia rama (`lesson-01` a `lesson-09`) y sus commits. Para ver los commits de una lección:
+Cada lección tiene su propia rama (`lesson-01` a `lesson-10`) y sus commits. Para ver los commits de una lección:
 
 ```
-git log --oneline lesson-08..lesson-09
+git log --oneline lesson-09..lesson-10
 ```
 
 Para volver a una lección anterior y ejecutarla:
@@ -99,7 +113,7 @@ Para volver a una lección anterior y ejecutarla:
 ```
 git switch lesson-03
 dotnet test
-git switch lesson-09
+git switch lesson-10
 ```
 
 =====================================================================================================
@@ -115,7 +129,7 @@ git switch lesson-09
 | 07 | Levers and World-State | Completa |
 | 08 | Goblins | Completa |
 | 09 | Potions and Weapons | Completa |
-| 10 | Treasure Chests and Victory | Pendiente |
+| 10 | Treasure Chests and Victory | Completa |
 
 =====================================================================================================
 
@@ -127,4 +141,4 @@ git switch lesson-09
 
 ## Pruebas
 
-Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin, la poción, el arma y las reglas de oscuridad. Actualmente existen 87 pruebas, todas pasando.
+Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin, la poción, el arma, el cofre del tesoro, la condición de victoria y las reglas de oscuridad. Actualmente existen 98 pruebas, todas pasando.
