@@ -120,4 +120,4 @@ git switch lesson-07
 
 ## Pruebas
 
-Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca y las reglas de oscuridad. Actualmente existen 65 pruebas, todas pasando.
+Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca y las reglas de oscuridad. Actualmente existen 65 pruebas, todas pasando.  
