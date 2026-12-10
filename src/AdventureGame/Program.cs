@@ -152,6 +152,12 @@ public class Program
 			{
 				break;
 			}
+
+			if (player.Carries(treasure))
+			{
+				Console.WriteLine("You recovered the Treasure. Victory!");
+				break;
+			}
 		}
 	}
 
