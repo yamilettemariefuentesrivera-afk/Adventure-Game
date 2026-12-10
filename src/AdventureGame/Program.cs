@@ -160,11 +160,22 @@ public class Program
 		if (room.Items.Count == 0)
 		{
 			Console.WriteLine("  Items: (none)");
-			return;
+		}
+		else
+		{
+			string itemList = string.Join(", ", room.Items.Select(item => item.Name));
+			Console.WriteLine($"  Items: {itemList}");
 		}
 
-		string itemList = string.Join(", ", room.Items.Select(item => item.Name));
-		Console.WriteLine($"  Items: {itemList}");
+		foreach (string direction in new[] { NORTH, SOUTH, EAST, WEST })
+		{
+			Door? door = room.GetDoor(direction);
+			if (door is not null)
+			{
+				string state = door.IsOpen ? "open" : door.IsLocked ? "locked" : "closed";
+				Console.WriteLine($"  {direction} door: {door.Name} ({state})");
+			}
+		}
 	}
 
 	public static void ShowInventory(Player player)
