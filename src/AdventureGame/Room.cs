@@ -145,6 +145,23 @@ public class Rooms
 		return null;
 	}
 
+	public IOpenable? FindOpenable(string name)
+	{
+		Door? door = FindDoor(name);
+
+		if (door is not null)
+		{
+			return door;
+		}
+
+		if (Chest is not null && string.Equals(Chest.Name, name, StringComparison.OrdinalIgnoreCase))
+		{
+			return Chest;
+		}
+
+		return null;
+	}
+
 	public void AttachDoor(string direction, Door door)
 	{
 		ArgumentNullException.ThrowIfNull(door);
