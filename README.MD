@@ -4,6 +4,7 @@
 Proyecto final: juego de aventura en consola hecho con C# y .NET.
 
 El juego se construye por lecciones (Lesson 01 a Lesson 10) aplicando programación orientada a objetos: clases, interfaces, polimorfismo, encapsulación y pruebas.
+
 =====================================================================================================
 
 # Requisitos
@@ -33,15 +34,17 @@ dotnet run --project src/AdventureGame
 
 Escribe un comando por línea, ya sea en mayuscula o minuscula.
 
- `GO <dirección>` | Te mueve por las salidas disponibles: `NORTH`, `SOUTH`, `EAST`, `WEST` |
-`LOOK` | Muestra la sala actual |
- `TAKE <objeto>` | Toma un objeto de la sala |
- `DROP <objeto>` | Deja un objeto del inventario en la sala |
- `INVENTORY` | Muestra lo que llevas encima |
- `USE <objeto>` | Usar un objeto que llevas |
- `OPEN <objeto>` | Abre una puerta. Si está cerrada con llave, necesitas la llave para continuar |
- `INTERACT <objeto>` | Interactúa con un mecanismo especifico de la sala |
- `QUIT` | Salir del juego |
+| Comando | Qué hace |
+|---|---|
+| `GO <dirección>` | Te mueve por las salidas disponibles: `NORTH`, `SOUTH`, `EAST`, `WEST` |
+| `LOOK` | Muestra la sala actual |
+| `TAKE <objeto>` | Toma un objeto de la sala |
+| `DROP <objeto>` | Deja un objeto del inventario en la sala |
+| `INVENTORY` | Muestra lo que llevas encima |
+| `USE <objeto>` | Usar un objeto que llevas |
+| `OPEN <objeto>` | Abre una puerta. Si está cerrada con llave, necesitas la llave para continuar |
+| `INTERACT <objeto>` | Interactúa con un mecanismo especifico de la sala |
+| `QUIT` | Salir del juego |
 
 =====================================================================================================
 
@@ -51,6 +54,7 @@ Reglas:
 - La lámpara (`Lamp`) ilumina la sala si está encendida.
 - La puerta de hierro (`Iron Door`) solo se abre con la llave de hierro (`Iron Key`). La llave no se gasta.
 - La palanca (`Lever`) no se puede tomar: al activarla con `INTERACT`, abre un pasaje nuevo entre dos salas.
+- Un Goblin vigila la salida este de Workshop. El primer intento de pasar te deja herido (`Wounded`) y no te mueves; un segundo intento estando herido te derrota. Las demás salidas siguen siendo seguras.
 
 =====================================================================================================
 
@@ -81,10 +85,10 @@ GO NORTH
 
 ## Historial por lecciones
 
-Cada lección tiene su propia rama (`lesson-01` a `lesson-07`) y sus commits. Para ver los commits de una lección:
+Cada lección tiene su propia rama (`lesson-01` a `lesson-08`) y sus commits. Para ver los commits de una lección:
 
 ```
-git log --oneline lesson-06..lesson-07
+git log --oneline lesson-07..lesson-08
 ```
 
 Para volver a una lección anterior y ejecutarla:
@@ -92,7 +96,7 @@ Para volver a una lección anterior y ejecutarla:
 ```
 git switch lesson-03
 dotnet test
-git switch lesson-07
+git switch lesson-08
 ```
 
 =====================================================================================================
@@ -106,7 +110,7 @@ git switch lesson-07
 | 05 | Lamp | Completa |
 | 06 | Doors, Keys, and Locks | Completa |
 | 07 | Levers and World-State | Completa |
-| 08 | Goblins | Pendiente |
+| 08 | Goblins | Completa |
 | 09 | Potions and Weapons | Pendiente |
 | 10 | Treasure Chests and Victory | Pendiente |
 
@@ -120,4 +124,4 @@ git switch lesson-07
 
 ## Pruebas
 
-Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca y las reglas de oscuridad. Actualmente existen 65 pruebas, todas pasando.  
+Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin y las reglas de oscuridad. Actualmente existen 76 pruebas, todas pasando.
