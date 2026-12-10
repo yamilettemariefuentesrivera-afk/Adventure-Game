@@ -55,7 +55,6 @@ public class Program
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, {QUIT}.");
 
 		ShowRoom(player);
-
 		while (true)
 		{
 			Console.Write("> ");
