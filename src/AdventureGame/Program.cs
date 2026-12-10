@@ -17,6 +17,9 @@ public class Program
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 
+		Rooms storage = new Rooms("Storage", "A small storeroom with stacked wooden crates.");
+		gallery.Connect(EAST, storage);
+
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
 		Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
@@ -28,6 +31,12 @@ public class Program
 		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
 		gallery.PlaceItem(lamp);
 
+		Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
+		Door ironDoor = new Door("Iron Door", ironKey);
+
+		archive.PlaceItem(ironKey);
+		gallery.AttachDoor(EAST, ironDoor);
+
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]
@@ -37,11 +46,13 @@ public class Program
 			new TakeCommand(),
 			new DropCommand(),
 			new InventoryCommand(),
-			new UseCommand()
+			new UseCommand(),
+			new OpenCommand()
 		};
 
-		Console.WriteLine("Adventure Game — Inheritance and Lamp Lab");
-		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, {QUIT}.");
+		Console.WriteLine("Adventure Game — Doors and Keys Lab");
+		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
+			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, {QUIT}.");
 
 		ShowRoom(player);
 
@@ -52,7 +63,8 @@ public class Program
 
 			if (normalized.Length == 0)
 			{
-				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
+				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
+						$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -77,7 +89,7 @@ public class Program
 			if (selected is null)
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-					$"{DROP} <item name>, {USE} <item name>, {INVENTORY}, or {QUIT}.");
+					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
