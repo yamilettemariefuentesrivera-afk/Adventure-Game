@@ -41,7 +41,8 @@ Escribe un comando por línea, ya sea en mayuscula o minuscula.
 | `TAKE <objeto>` | Toma un objeto de la sala |
 | `DROP <objeto>` | Deja un objeto del inventario en la sala |
 | `INVENTORY` | Muestra lo que llevas encima |
-| `USE <objeto>` | Usar un objeto que llevas |
+| `USE <objeto>` | Usa un objeto que llevas |
+| `USE <objeto> ON <objetivo>` | Usa un objeto sobre un objetivo de la sala, por ejemplo `USE WEAPON ON GOBLIN` |
 | `OPEN <objeto>` | Abre una puerta. Si está cerrada con llave, necesitas la llave para continuar |
 | `INTERACT <objeto>` | Interactúa con un mecanismo especifico de la sala |
 | `QUIT` | Salir del juego |
@@ -55,6 +56,8 @@ Reglas:
 - La puerta de hierro (`Iron Door`) solo se abre con la llave de hierro (`Iron Key`). La llave no se gasta.
 - La palanca (`Lever`) no se puede tomar: al activarla con `INTERACT`, abre un pasaje nuevo entre dos salas.
 - Un Goblin vigila la salida este de Workshop. El primer intento de pasar te deja herido (`Wounded`) y no te mueves; un segundo intento estando herido te derrota. Las demás salidas siguen siendo seguras.
+- La poción (`Potion`) está en Workshop: si estás herido, `USE POTION` te cura y se consume; si estás sano, no se gasta.
+- El arma (`Weapon`) está en Storage: `USE WEAPON ON GOBLIN` derrota al Goblin de la sala y abre la salida. El arma no se gasta.
 
 =====================================================================================================
 
@@ -85,10 +88,10 @@ GO NORTH
 
 ## Historial por lecciones
 
-Cada lección tiene su propia rama (`lesson-01` a `lesson-08`) y sus commits. Para ver los commits de una lección:
+Cada lección tiene su propia rama (`lesson-01` a `lesson-09`) y sus commits. Para ver los commits de una lección:
 
 ```
-git log --oneline lesson-07..lesson-08
+git log --oneline lesson-08..lesson-09
 ```
 
 Para volver a una lección anterior y ejecutarla:
@@ -96,7 +99,7 @@ Para volver a una lección anterior y ejecutarla:
 ```
 git switch lesson-03
 dotnet test
-git switch lesson-08
+git switch lesson-09
 ```
 
 =====================================================================================================
@@ -111,7 +114,7 @@ git switch lesson-08
 | 06 | Doors, Keys, and Locks | Completa |
 | 07 | Levers and World-State | Completa |
 | 08 | Goblins | Completa |
-| 09 | Potions and Weapons | Pendiente |
+| 09 | Potions and Weapons | Completa |
 | 10 | Treasure Chests and Victory | Pendiente |
 
 =====================================================================================================
@@ -124,4 +127,4 @@ git switch lesson-08
 
 ## Pruebas
 
-Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin y las reglas de oscuridad. Actualmente existen 76 pruebas, todas pasando.
+Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin, la poción, el arma y las reglas de oscuridad. Actualmente existen 87 pruebas, todas pasando.
