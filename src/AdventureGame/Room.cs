@@ -19,6 +19,7 @@ public class Rooms
 	public IReadOnlyList<Item> Items => _items.AsReadOnly();
 	public IReadOnlyList<Lever> Levers => _levers.AsReadOnly();
 	public IReadOnlyList<Goblin> Goblins => _goblins.AsReadOnly();
+	public TreasureChest? Chest { get; private set; }
 
 	public Rooms? North { get; private set; }
 	public Rooms? South { get; private set; }
@@ -262,5 +263,17 @@ public class Rooms
 	public bool RemoveGoblin(Goblin goblin)
 	{
 		return _goblins.Remove(goblin);
+	}
+
+	public void PlaceChest(TreasureChest chest)
+	{
+		ArgumentNullException.ThrowIfNull(chest);
+
+		if (Chest is not null)
+		{
+			throw new InvalidOperationException("This room already contains a Chest.");
+		}
+
+		Chest = chest;
 	}
 }
