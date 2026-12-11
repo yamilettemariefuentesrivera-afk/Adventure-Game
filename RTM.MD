@@ -1,38 +1,35 @@
+# GDD Traceability Matrix
+
+Lesson 07: Levers and Passages
+
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
-| AGB-FR-001 | VERIFIED | Rooms.Connect, src/AdventureGame/Room.cs; Workshop and Lever.TryActivate (reciprocal Connect), src/AdventureGame/Program.cs, Lever.cs; RoomTests, RoomConnectionTests, LeverTests; manual Storage-Workshop round trip | Rooms interconnected, including the Workshop passage created at run time by the Lever |
-| AGB-FR-002 | VERIFIED | Program.ShowRoom(Player), HasLight, src/AdventureGame/Program.cs; LookCommand.cs; GoCommand.cs; LampTests; LeverTests (Mechanism line); manual Archive output with carried and dropped Lamp; manual Storage LOOK | Visible rooms show description, contents and Lever status; dark rooms are hidden |
-| AGB-FR-003 | VERIFIED | GoCommand.cs; Player.TryMove (Door check), src/AdventureGame/Player.cs; Door.cs; PlayerTests, DarknessStateTests, CommandDispatchTests, DoorTests, LeverTests; manual blocked passage, round trip and Workshop traversal | A closed Door blocks movement until opened; the new Lever passage works in both directions; failed moves keep CurrentRoom and ReturnDirection |
-| AGB-FR-004 | VERIFIED | GoCommand.cs; Player.TryMove, src/AdventureGame/Player.cs; PlayerTests, DarknessStateTests, DoorTests, LeverTests; manual GO NORTH, GO UP, blocked Iron Door and Storage NORTH before activation | Missing exit, unsupported direction and closed Door all give a reason and keep the player in place |
-| AGB-FR-005 | VERIFIED | Rooms.IsLit, Program.HasLight, Program.ShowRoom(Player), src/AdventureGame/Program.cs; DarknessStateTests, LampTests, LeverTests; manual dark entry, carried and dropped Lamp | Dark rooms hidden unless an active Lamp is carried or in the room; the Lever display appears only through the visible-room guard |
-| AGB-FR-006 | VERIFIED | Player.ReturnDirection; central Grue check and safeLampReactivation in Program.cs; OpenCommand and InteractCommand DescribeInterruptedAttempt; GrueCommandTests; manual OPEN and INTERACT in darkness, safe syntax and retreat | Well-formed unsafe commands in darkness are interrupted before lookup; malformed ones are rejected safely; interrupted TAKE breakpoint check from Lesson 04 completed |
-| AGB-FR-007 | VERIFIED | Lamp.Toggle, Player.FindItem, UseCommand, src/AdventureGame/Lamp.cs; LampTests, GrueCommandTests; manual on/off, dropped Lamp and recovery | Lamp must be carried to toggle; an active Lamp lights its room carried or dropped |
-| AGB-FR-008 | VERIFIED | Rooms.Items, Rooms.PlaceItem, src/AdventureGame/Room.cs; Program.ShowRoom; ItemTests, LampTests; manual LOOK | Several items in one room, including the Lamp |
-| AGB-FR-009 | VERIFIED | TakeCommand.cs; Player.TryTake, src/AdventureGame/Player.cs; TakeTests, LampTests; manual TAKE | Takes item from current room, including the same Lamp instance |
-| AGB-FR-010 | VERIFIED | InventoryCommand.cs; Player.Inventory, src/AdventureGame/Player.cs; Program.ShowInventory; TakeTests; manual INVENTORY | Carries multiple items |
-| AGB-FR-011 | VERIFIED | DropCommand.cs; Player.TryDrop, src/AdventureGame/Player.cs; TakeTests, LampTests; manual DROP | Drops item into current room; Lamp keeps its IsOn state |
-| AGB-FR-012 | PARTIAL | UseCommand.cs; Player.FindItem; LampTests; manual USE with Lamp and Old Coin | USE works for carried Lamp; Potion and Weapon use pending |
-| AGB-FR-013 | PARTIAL | Lamp.Toggle; UseCommand.cs; LampTests; manual USE Old Coin | Lamp effect implemented; Potion and Weapon effects pending |
-| AGB-FR-014 | PARTIAL | Door.IsLocked, Door.IsOpen, Door.TryOpen, src/AdventureGame/Door.cs; Program.cs (Iron Door); DoorTests; manual blocked passage | Locked Iron Door implemented; treasure chest not yet present |
-| AGB-FR-015 | PARTIAL | Door.TryOpen (exact Key reference), OpenCommand.cs; DoorTests, GrueCommandTests; manual obtain Key and open | Key checked in inventory and kept after unlocking; treasure chest not yet present |
-| AGB-FR-016 | PARTIAL | Door.TryOpen, OpenCommand.cs; DoorTests; manual repeated OPEN | Unlocked and already-open Door outcomes verified; other openable objects not yet built |
-| AGB-FR-017 | VERIFIED | Lever.cs, Rooms.PlaceLever, Rooms.FindLever, InteractCommand.cs, src/AdventureGame; Program.cs (Lever in Storage); LeverTests, GrueCommandTests; manual activation, repetition, unsupported target, noncollectible Lever | INTERACT LEVER enables the Storage-Workshop passage once; repeating gives already-opened feedback and changes nothing; the Lever is not an Item |
-| AGB-FR-018 | NOT STARTED | | |
-| AGB-FR-019 | NOT STARTED | | |
-| AGB-FR-020 | NOT STARTED | | |
-| AGB-FR-021 | NOT STARTED | | |
-| AGB-FR-022 | NOT STARTED | | |
-| AGB-FR-023 | NOT STARTED | | |
+| AGB-FR-001 | VERIFIED | Rooms.Connect, src/AdventureGame/Room.cs; RoomTests, RoomConnectionTests; Storage connection in Program.cs; DoorTests; manual round trip to Storage; Workshop connected by Lever.TryActivate; LeverTests | Five rooms; Workshop connects after the Lever is used |
+| AGB-FR-002 | VERIFIED | Program.ShowRoom, src/AdventureGame/Program.cs; LookCommand, GoCommand; manual LOOK and dark Archive entry; Program.HasLight; LampTests (carried and dropped Lamp); manual lit Archive; door state in room display; DoorTests; Lever state in room display; LeverTests | Visible rooms show description, exits, items, doors, and mechanisms |
+| AGB-FR-003 | VERIFIED | GoCommand, src/AdventureGame/GoCommand.cs; Player.TryMove; PlayerTests, DarknessStateTests, CommandDispatchTests; manual retreat; Door (src/AdventureGame/Door.cs); DoorTests; manual movement through the opened door; LeverTests; manual movement to Workshop and back | A closed door blocks movement until opened |
+| AGB-FR-004 | VERIFIED | GoCommand; Player.TryMove, src/AdventureGame/Player.cs; PlayerTests, DarknessStateTests; manual GO NORTH and GO UP; DoorTests; manual blocked GO EAST; LeverTests; manual GO NORTH from Storage before activation | Missing, unsupported, and closed-door moves keep the player in place |
+| AGB-FR-005 | VERIFIED | Rooms.IsLit, src/AdventureGame/Room.cs; Program.ShowRoom; DarknessStateTests; manual dark entry; direct ShowRoom(archive) check; Program.HasLight, Lamp (src/AdventureGame/Lamp.cs); LampTests; manual lit and dark Archive; DoorTests (Archive hides the Iron Key) | Carried or dropped active Lamp lights its own room |
+| AGB-FR-006 | VERIFIED | Player.ReturnDirection; central Grue check, src/AdventureGame/Program.cs; GrueCommandTests; manual retreat and Grue scenarios; breakpoint check of interrupted TAKE; safe Lamp reactivation check; manual unsafe USE, missing argument, and reactivation; manual OPEN in the dark; manual INTERACT in the dark | Retreat and carried-Lamp reactivation are the safe exceptions |
+| AGB-FR-007 | VERIFIED | Lamp.Toggle, src/AdventureGame/Lamp.cs; UseCommand, src/AdventureGame/UseCommand.cs; Player.FindItem; LampTests, GrueCommandTests; manual USE LAMP | Must be carried to toggle; stays lit when dropped |
+| AGB-FR-008 | VERIFIED | Rooms.Items, Rooms.PlaceItem, src/AdventureGame/Room.cs; Item, src/AdventureGame/Item.cs; ItemTests; manual LOOK; LampTests | Several items in one room |
+| AGB-FR-009 | VERIFIED | TakeCommand, src/AdventureGame/TakeCommand.cs; Player.TryTake; TakeTests, CommandDispatchTests; manual TAKE; LampTests | Takes an item from the current room |
+| AGB-FR-010 | VERIFIED | InventoryCommand, src/AdventureGame/InventoryCommand.cs; Player.Inventory; Program.ShowInventory; TakeTests; manual INVENTORY | Carries and lists multiple items |
+| AGB-FR-011 | VERIFIED | DropCommand, src/AdventureGame/DropCommand.cs; Player.TryDrop; TakeTests; manual DROP; LampTests; manual drop and recover Lamp | Drops an item into the current room |
+| AGB-FR-012 | PARTIAL | UseCommand, src/AdventureGame/UseCommand.cs; Player.FindItem; LampTests; manual USE LAMP and USE OLD COIN | Only the Lamp has a use effect so far |
+| AGB-FR-013 | PARTIAL | UseCommand; Lamp.Toggle; LampTests; manual USE LAMP and USE OLD COIN | Potion and weapon effects pending |
+| AGB-FR-014 | PARTIAL | Door.IsLocked, Door.IsOpen, Door.TryOpen, src/AdventureGame/Door.cs; DoorTests; manual locked-door attempt | Locked door done; treasure chest pending |
+| AGB-FR-015 | PARTIAL | Door.TryOpen; OpenCommand, src/AdventureGame/OpenCommand.cs; DoorTests, GrueCommandTests; manual unlock with Iron Key | Key unlocks the door and stays in inventory; chest pending |
+| AGB-FR-016 | PARTIAL | Door.TryOpen; DoorTests; manual repeated OPEN | Door opening done; other openable objects pending |
+| AGB-FR-017 | VERIFIED | Lever, src/AdventureGame/Lever.cs; InteractCommand, src/AdventureGame/InteractCommand.cs; Rooms.PlaceLever; LeverTests, GrueCommandTests; manual activation and repeat | The Lever opens a previously unavailable passage |
 | AGB-FR-024 | PARTIAL | Grue defeat in src/AdventureGame/Program.cs; GrueCommandTests | Only Grue defeat implemented |
-| AGB-FR-025 | VERIFIED | QUIT handling in src/AdventureGame/Program.cs; GrueCommandTests; manual QUIT | Voluntary exit, including in darkness |
-| AGB-RULE-001 | PARTIAL | Initial placement in Program.cs (one Iron Key, one Iron Door, one Lever in Storage); Rooms.PlaceLever; Player.TryTake, Player.TryDrop; TakeTests, DoorTests, LeverTests | Single Key, Door and Lever reference; cross-room duplicates are not prevented |
-| AGB-RULE-002 | VERIFIED | TakeCommand.cs, DropCommand.cs; Player.TryTake, Player.TryDrop; TakeTests, LampTests | Moves the original item reference; Lamp identity and switch state preserved |
-| AGB-RULE-003 | PARTIAL | Player.CurrentRoom, Player.Inventory, Rooms.Items, Door state, Lever.IsActivated and Room links; PlayerTests, RoomTests, TakeTests, DoorTests, LeverTests; manual round trip and repeated INTERACT | Location, item changes, unlocked Door and the Lever passage persist; Goblin persistence pending |
-| AGB-RULE-004 | PARTIAL | OpenCommand.cs, UseCommand.cs, InteractCommand.cs; Door.TryOpen; DoorTests, LampTests, LeverTests; manual OPEN MICROPHONE, INTERACT IRON DOOR and INTERACT MICROPHONE | Unsupported or missing targets fail normally; other capabilities pending |
-| AGB-RULE-005 | PARTIAL | Lamp.Toggle; UseCommand.cs; LampTests | Only the Lamp responds to USE so far |
-| AGB-NFR-001 | PARTIAL | Console loop in src/AdventureGame/Program.cs; ICommand.cs and command classes; manual play | Current nine commands including OPEN and INTERACT; later lessons add more |
-| AGB-NFR-002 | PARTIAL | Feedback messages in Program.cs, Player.cs, Lever.cs and command classes; manual tests | Current commands only, including INTERACT |
-| AGB-NFR-003 | PARTIAL | Input guards: FindCommand in Program.cs; HasValidArguments in command classes; InputTests, GrueCommandTests, LeverTests; manual grammar tests | Current commands only, including INTERACT |
-| AGB-NFR-004 | NOT STARTED | | |
-| AGB-NFR-005 | PARTIAL | Source code and AdventureGame.slnx | Add build and run steps to README.md |
-| AGB-NFR-006 | VERIFIED | ICommand.DescribeInterruptedAttempt and its implementations including UseCommand, OpenCommand and InteractCommand; GrueCommandTests; manual unsafe USE, OPEN and INTERACT | Command-sensitive text; DROP Grue scenario confirmed |
+| AGB-FR-025 | VERIFIED | QUIT handling, src/AdventureGame/Program.cs; GrueCommandTests; manual QUIT | Voluntary exit, safe in darkness |
+| AGB-RULE-001 | VERIFIED | Initial placement in Program.cs; Player.TryTake, Player.TryDrop; TakeTests; LampTests (same Lamp reference); manual transfers; DoorTests (key stays in inventory); LeverTests (Lever placement and noncollectibility) | Unique initial placement is set by the dungeon designer |
+| AGB-RULE-002 | VERIFIED | TakeCommand, DropCommand; Player.TryTake, Player.TryDrop; TakeTests, CommandDispatchTests; LampTests; DoorTests | Moves the original item reference |
+| AGB-RULE-003 | VERIFIED | Player.CurrentRoom, Player.Inventory, Rooms.Items; PlayerTests, RoomTests, TakeTests, DarknessStateTests; LampTests (switch state kept through TAKE and DROP); shared Door instance; DoorTests; Lever.IsActivated; LeverTests; manual repeat and return | Location, item, Lamp, door, and passage changes persist |
+| AGB-RULE-004 | PARTIAL | UseCommand unsupported-use message; GrueCommandTests; manual USE OLD COIN; OPEN missing-target and locked-door messages; manual OPEN MICROPHONE; INTERACT unsupported-target message; manual INTERACT MICROPHONE and IRON DOOR | Current items and commands only |
+| AGB-RULE-005 | PARTIAL | Lamp : Item; UseCommand; LampTests; manual USE LAMP and USE OLD COIN | Potion and weapon behavior pending |
+| AGB-NFR-001 | VERIFIED | Console loop, src/AdventureGame/Program.cs; ICommand and command classes; manual play | Nine commands in a text interface |
+| AGB-NFR-002 | PARTIAL | Feedback messages in Program.cs, Player.cs, and command classes; manual tests; USE feedback; OPEN feedback; INTERACT feedback | Current commands only |
+| AGB-NFR-003 | PARTIAL | Program.FindCommand; ICommand.HasValidArguments; InputTests, GrueCommandTests; manual grammar tests; manual USE without an item name; DoorTests; manual OPEN without an object name; LeverTests; manual INTERACT without an object name | Current commands only |
+| AGB-NFR-005 | PARTIAL | AdventureGame.slnx, README.MD; dotnet build and dotnet test (65 passed) | Builds and runs from the README steps; final delivery pending |
+| AGB-NFR-006 | VERIFIED | ICommand.DescribeInterruptedAttempt and its eight implementations; GrueCommandTests; manual GO, TAKE, and INVENTORY; OPEN in the dark; manual INTERACT in the dark | Each current command has its own interrupted narration |
