@@ -20,6 +20,12 @@ public class Program
 		Rooms storage = new Rooms("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
 
+		Rooms study = new Rooms("Study", "A small study with an old writing desk.");
+		entrance.Connect(WEST, study);
+
+		Door woodenDoor = new Door("Wooden Door");
+		entrance.AttachDoor(WEST, woodenDoor);
+
 		Rooms workshop = new Rooms("Workshop", "A quiet workshop lined with tools and benches.");
 		Rooms innerHall = new Rooms("Inner Hall", "A quiet hall behind the workshop.");
 

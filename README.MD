@@ -1,71 +1,94 @@
 # Adventure Game
 
+Final project: a console adventure game built with C# and .NET.
 
-Proyecto final: juego de aventura en consola hecho con C# y .NET.
+This branch contains Lesson 10 (Treasure and Victory), applying object-oriented programming: interfaces, polymorphism, object references, encapsulation, and testing.
 
-El juego se construye por lecciones (Lesson 01 a Lesson 10) aplicando programación orientada a objetos: clases, interfaces, polimorfismo, encapsulación y pruebas.
+==================================================
 
-=====================================================================================================
+### Requirements
 
-# Requisitos
-
-- .NET SDK 10 (o superior)
+- .NET SDK 10 (or later)
 - Git
 
-=====================================================================================================
+==================================================
 
-# Clonar, compilar y ejecutar
+### Clone, build, and run
 
-```
+```bash
 git clone https://github.com/yamilettemariefuentesrivera-afk/Adventure-Game.git
 cd Adventure-Game
+git switch lesson-10
 dotnet build
 dotnet test
 dotnet run --project src/AdventureGame
 ```
 
-- `dotnet build` compila la solución.
-- `dotnet test` ejecuta las pruebas.
-- `dotnet run --project src/AdventureGame` inicia el juego.
+- `dotnet build` compiles the solution.
+- `dotnet test` runs the tests.
+- `dotnet run --project src/AdventureGame` starts the game.
 
-=====================================================================================================
+==================================================
 
-## Cómo jugar
+### Deploy
 
-Escribe un comando por línea, ya sea en mayuscula o minuscula.
-
-| Comando | Qué hace |
-|---|---|
-| `GO <dirección>` | Te mueve por las salidas disponibles: `NORTH`, `SOUTH`, `EAST`, `WEST` |
-| `LOOK` | Muestra la sala actual |
-| `TAKE <objeto>` | Toma un objeto de la sala |
-| `DROP <objeto>` | Deja un objeto del inventario en la sala |
-| `INVENTORY` | Muestra lo que llevas encima |
-| `USE <objeto>` | Usa un objeto que llevas |
-| `USE <objeto> ON <objetivo>` | Usa un objeto sobre un objetivo de la sala, por ejemplo `USE WEAPON ON GOBLIN` |
-| `OPEN <objeto>` | Abre una puerta o el cofre del tesoro. Si está cerrado con llave, necesitas la llave correcta para continuar |
-| `INTERACT <objeto>` | Interactúa con un mecanismo especifico de la sala |
-| `QUIT` | Salir del juego |
-
-=====================================================================================================
-
-Reglas:
-
-- Algunas salas están oscuras. Si entras sin luz y haces algo que no sea retroceder o volver a encender la lámpara, el Grue te derrota.
-- La lámpara (`Lamp`) ilumina la sala si está encendida.
-- La puerta de hierro (`Iron Door`) solo se abre con la llave de hierro (`Iron Key`). La llave no se gasta.
-- La palanca (`Lever`) no se puede tomar: al activarla con `INTERACT`, abre un pasaje nuevo entre dos salas.
-- Un Goblin vigila la salida este de Workshop. El primer intento de pasar te deja herido (`Wounded`) y no te mueves; un segundo intento estando herido te derrota. Las demás salidas siguen siendo seguras.
-- La poción (`Potion`) está en Workshop: si estás herido, `USE POTION` te cura y se consume; si estás sano, no se gasta.
-- El arma (`Weapon`) está en Storage: `USE WEAPON ON GOBLIN` derrota al Goblin de la sala y abre la salida. El arma no se gasta.
-- En Inner Hall hay una llave (`Chest Key`) y un cofre cerrado (`Treasure Chest`). El cofre no se puede tomar. `OPEN TREASURE CHEST` solo funciona si llevas la `Chest Key` (la `Iron Key` no sirve); al abrirlo, el tesoro (`Treasure`) aparece en la sala. La llave no se gasta.
-- Ganas (`Victory`) cuando tomas el tesoro con `TAKE TREASURE`. Abrir el cofre no basta, y el juego termina al ganar.
-
-=====================================================================================================
-
-Ejemplo de partida ganadora:
-
+```bash
+dotnet publish src/AdventureGame -c Release -o publish
+dotnet publish/AdventureGame.dll
 ```
+
+==================================================
+
+### How to play
+
+Type one command per line, in uppercase or lowercase.
+
+| Command | What it does |
+|---|---|
+| `GO <direction>` | Moves you through an available exit: NORTH, SOUTH, EAST, WEST |
+| `LOOK` | Shows the current room |
+| `TAKE <item name>` | Picks up an item from the current room |
+| `DROP <item name>` | Leaves a carried item in the current room |
+| `USE <item name> [ON <target>]` | Uses a carried item, for example `USE LAMP`, `USE POTION`, or `USE WEAPON ON GOBLIN` |
+| `OPEN <object name>` | Opens a door or the Treasure Chest in the current room |
+| `INTERACT <object name>` | Activates a mechanism in the current room, such as the Lever |
+| `INVENTORY` | Lists the items you are carrying |
+| `QUIT` | Exits the game |
+
+==================================================
+
+### Rules
+
+- Goal: recover the Treasure. Taking it wins the game.
+- You start in the Entrance.
+- The dungeon has seven rooms: Entrance, Study, Gallery, Archive, Storage, Workshop, and Inner Hall.
+- The Wooden Door blocks the way from Entrance west to Study. It is closed but not locked: `OPEN WOODEN DOOR` needs no key.
+- If there is no exit in that direction, you stay in the current room.
+- Unknown commands and directions show a message and do not move you.
+- Gallery contains the Old Coin, the Copper Ring, and the Lamp; Archive contains the Brass Token and the Iron Key.
+- The locked Iron Door blocks the way from Gallery east to Storage. Carry the Iron Key to open it; the key is not used up.
+- An opened door stays open from both sides.
+- Workshop cannot be reached at first. The Lever in Storage opens a passage north to it; the passage stays open.
+- The Lever is part of the room and cannot be taken.
+- A Goblin in Workshop guards the exit east to Inner Hall. The first attempt to pass leaves you Wounded; the second defeats you.
+- The Goblin does not attack when you look, check your inventory, or leave through another exit.
+- The game ends when you are defeated.
+- Inner Hall holds the Chest Key and the locked Treasure Chest. Carry the Chest Key to open it; the key is not used up.
+- Opening the chest releases the Treasure into the room. Use `TAKE TREASURE` to win.
+- You can carry several items. A dropped item stays in that room until you take it again.
+- Archive is dark: without an active Lamp you cannot see its description or contents.
+- You must carry the Lamp to use it. A switched-on Lamp lights the room it is in, even after you drop it.
+- The Potion, found in Workshop, heals a Wounded player and is then used up. A Healthy player keeps it.
+- The Weapon, found in Storage, defeats the Goblin in your room and is not used up. The guarded exit then opens.
+- Other items cannot be used.
+- In the dark, only going back the way you came, turning on a carried Lamp, or quitting is safe. Any other valid command lets the Grue defeat you.
+- Unknown or incomplete commands are rejected without waking the Grue.
+
+==================================================
+
+### Example game
+
+```text
 GO EAST
 TAKE LAMP
 USE LAMP
@@ -82,63 +105,51 @@ TAKE POTION
 USE POTION
 USE WEAPON ON GOBLIN
 GO EAST
-OPEN TREASURE CHEST
 TAKE CHEST KEY
 OPEN TREASURE CHEST
 TAKE TREASURE
 ```
 
-El primer `GO EAST` en Workshop te hiere (el Goblin te bloquea), por eso se usa la poción antes de derrotar al Goblin. El primer `OPEN TREASURE CHEST` falla porque aún no llevas la llave.
-=====================================================================================================
+==================================================
 
-## Estructura del repositorio
+### Repository structure
 
-- `src/AdventureGame`: código del juego.
-- `tests/AdventureGame.Tests`: proyecto de pruebas (xUnit).
-- `RTM.MD`: matriz de trazabilidad de requisitos del GDD, con evidencia y estado de cada uno.
-- `AdventureGame.slnx`: solución.
+- `src/AdventureGame`: game code.
+- `tests/AdventureGame.Tests`: test project (xUnit).
+- `RTM.MD`: GDD requirement traceability matrix, with evidence and status.
+- `AdventureGame.slnx`: solution.
 
-=====================================================================================================
+==================================================
 
-## Historial por lecciones
+### Lesson history
 
-Cada lección tiene su propia rama (`lesson-01` a `lesson-10`) y sus commits. Para ver los commits de una lección:
+To see the commits up to this lesson:
 
-```
-git log --oneline lesson-09..lesson-10
-```
-
-Para volver a una lección anterior y ejecutarla:
-
-```
-git switch lesson-03
-dotnet test
-git switch lesson-10
+```bash
+git log --oneline lesson-10
 ```
 
-=====================================================================================================
-
-| Lección | Tema | Estado |
+| Lesson | Topic | Status |
 |---|---|---|
-| 01 | Dungeon and Player | Completa |
-| 02 | Items, Take, Drop, and Inventory | Completa |
-| 03 | State, Darkness, and the Grue | Completa |
-| 04 | Command Refactoring | Completa |
-| 05 | Lamp | Completa |
-| 06 | Doors, Keys, and Locks | Completa |
-| 07 | Levers and World-State | Completa |
-| 08 | Goblins | Completa |
-| 09 | Potions and Weapons | Completa |
-| 10 | Treasure Chests and Victory | Completa |
+| 01 | Dungeon and Player | Implemented and Verified |
+| 02 | Items, Take, Drop, and Inventory | Implemented and Verified |
+| 03 | State, Darkness, and the Grue | Implemented and Verified |
+| 04 | Command Refactoring | Implemented and Verified |
+| 05 | Lamp | Implemented and Verified |
+| 06 | Doors and Keys | Implemented and Verified |
+| 07 | Levers and Passages | Implemented and Verified |
+| 08 | The Goblin Encounter | Implemented and Verified |
+| 09 | Specialized Item Use | Implemented and Verified |
+| 10 | Treasure and Victory | Implemented and Verified |
 
-=====================================================================================================
+==================================================
 
-## Trazabilidad de requisitos
+### Requirement traceability
 
-`RTM.MD` relaciona cada requisito del GDD (`AGB-FR-xxx`, `AGB-RULE-xxx`, `AGB-NFR-xxx`) con el código, las pruebas y la evidencia. Se actualiza en cada lección.
+`RTM.MD` links the GDD requirements covered through Lesson 10 to the code, tests, and evidence.
 
-=====================================================================================================
+==================================================
 
-## Pruebas
+### Tests
 
-Las pruebas estan en `tests/AdventureGame.Tests` y contienen salas, jugador, objetos, comandos, la lámpara, las puertas y llaves, la palanca, el Goblin, la poción, el arma, el cofre del tesoro, la condición de victoria y las reglas de oscuridad. Actualmente existen 98 pruebas, todas pasando.
+The tests are in `tests/AdventureGame.Tests` and cover rooms, room connections, player movement, items, item transfers, darkness, the Grue, command dispatch, the Lamp, doors and keys, the Lever, the Goblin, player health, item use, interactive objects, the Treasure Chest, victory, and input handling. There are currently 100 tests, all passing.
