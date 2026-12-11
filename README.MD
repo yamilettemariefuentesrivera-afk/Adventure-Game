@@ -92,7 +92,7 @@ git log --oneline lesson-01
 
 | Lesson | Topic | Status |
 |---|---|---|
-| 01 | Dungeon and Player | Implemented |
+| 01 | Dungeon and Player | Implemented and Verified |
 
 ==================================================
 
