@@ -15,10 +15,10 @@ This branch contains Lesson 10 (Treasure and Victory), applying object-oriented 
 
 ### Clone, build, and run
 
-```bash
+```
 git clone https://github.com/yamilettemariefuentesrivera-afk/Adventure-Game.git
 cd Adventure-Game
-git switch lesson-10
+dotnet restore
 dotnet build
 dotnet test
 dotnet run --project src/AdventureGame
