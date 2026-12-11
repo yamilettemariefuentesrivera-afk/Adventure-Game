@@ -2,7 +2,7 @@
 
 Final project: a console adventure game built with C# and .NET.
 
-This branch contains Lesson 10 (Treasure and Victory), applying object-oriented programming: interfaces, polymorphism, object references, encapsulation, and testing.
+This project is complete through Lesson 10 (Treasure and Victory), applying object-oriented programming: interfaces, polymorphism, object references, encapsulation, and testing.
 
 ==================================================
 
@@ -53,6 +53,7 @@ Type one command per line, in uppercase or lowercase.
 | `OPEN <object name>` | Opens a door or the Treasure Chest in the current room |
 | `INTERACT <object name>` | Activates a mechanism in the current room, such as the Lever |
 | `INVENTORY` | Lists the items you are carrying |
+| `MAP` | Shows a map of the dungeon and where you are |
 | `QUIT` | Exits the game |
 
 ==================================================
@@ -126,7 +127,7 @@ TAKE TREASURE
 To see the commits up to this lesson:
 
 ```bash
-git log --oneline lesson-10
+git log --oneline
 ```
 
 | Lesson | Topic | Status |

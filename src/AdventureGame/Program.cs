@@ -78,13 +78,14 @@ public class Program
 			new InventoryCommand(),
 			new UseCommand(),
 			new OpenCommand(),
-			new InteractCommand()
+			new InteractCommand(),
+			new MapCommand()
 		};
 
 		Console.WriteLine("Adventure Game — Treasure and Victory");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+			$"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
 
 		ShowRoom(player);
 		while (true)
@@ -96,7 +97,7 @@ public class Program
 			{
 				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 						$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-						$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+						$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 
@@ -122,7 +123,7 @@ public class Program
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 
